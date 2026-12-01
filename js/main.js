@@ -152,4 +152,16 @@
       reelToggle.textContent = isPaused ? 'Play Reel' : 'Pause Reel';
     });
   }
+
+  // ─── THEME SWITCHER FOR DEDICATED GAME PAGE ───────────────────────────
+  const timeButtons = Array.from(document.querySelectorAll('[data-time-btn]'));
+  if (timeButtons.length > 0 && document.body.classList.contains('game-body')) {
+    timeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.timeBtn || 'day';
+        document.documentElement.dataset.time = mode;
+        timeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  }
 })();
