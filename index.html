@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2Devs Game Studio — Independent Game Development Studio</title>
-  <meta name="description" content="2Devs Game Studio is an independent game development company founded by Omar AbdElzaher Sleam and Mohamed Hamdy, engineering systems-driven simulation games.">
+  <meta name="description" content="2Devs Game Studio is an independent game development company founded by Omar AbdElzaher Sleam and Mohamed Hamdy, building Gaming Lounge Simulator and an upcoming unannounced title.">
   <meta property="og:title" content="2Devs Game Studio — Independent Game Development Studio">
-  <meta property="og:description" content="Founded by Omar AbdElzaher Sleam and Mohamed Hamdy. Building deeply engineered, player-centric worlds—starting with Gaming Lounge Simulator.">
+  <meta property="og:description" content="Founded by Omar AbdElzaher Sleam and Mohamed Hamdy. Explore our current project Gaming Lounge Simulator and stay tuned for our upcoming unique project on the way.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/screenshots/main-menu.jpg">
 
@@ -15,9 +15,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-3d">
 
-  <!-- ═══ STICKY HEADER ═════════════════════════════════════════════════ -->
+  <!-- ═══ FIXED SCROLL-DRIVEN 3D WEBGL STAGE ════════════════════════════ -->
+  <canvas id="studio-webgl-canvas" class="webgl-stage" aria-hidden="true"></canvas>
+
+  <!-- ═══ STICKY GLASSMORPHIC HEADER ════════════════════════════════════ -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand-mark">
@@ -30,28 +33,30 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="#about">About Studio</a></li>
-          <li><a href="#games">Our Games</a></li>
-          <li><a href="#dna">Engineering DNA</a></li>
-          <li><a href="#founders">The Founders</a></li>
+          <li><a href="#about">Studio</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#spiral-showcase">3D Cases</a></li>
+          <li><a href="#founders">Founders</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a href="#games" class="btn btn--gold nav-cta">Our Games ↓</a>
+      <div class="nav-actions">
+        <button type="button" id="scene-motion-toggle" class="motion-toggle-btn">Pause 3D</button>
+        <a href="#projects" class="btn btn--gold nav-cta">Projects ↓</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- ═══ STUDIO HERO ═══════════════════════════════════════════════════ -->
-    <section class="hero">
-      <div class="hero-backdrop-grid" aria-hidden="true"></div>
+    <!-- ═══ CINEMATIC 3D STUDIO HERO ══════════════════════════════════════ -->
+    <section class="hero hero--cinematic">
       <div class="container hero-grid">
         <div>
           <div class="hero-pill">
             <span class="hero-pill-dot" aria-hidden="true"></span>
-            <span>2Devs Game Studio · Independent Game Studio · Cairo, Egypt</span>
+            <span>2Devs Game Studio · Independent Studio · Cairo, Egypt</span>
           </div>
 
           <h1 class="hero-title">
@@ -60,13 +65,15 @@
 
           <p class="hero-desc">
             Founded by senior gameplay engineers <strong>Omar AbdElzaher Sleam</strong> and
-            <strong>Mohamed Hamdy</strong>, 2Devs Game Studio combines over two decades of hands-on Unity,
-            Unreal Engine, DOTS, multiplayer, VR/XR, and custom tooling experience to build deeply engineered,
-            player-centric simulation worlds.
+            <strong>Mohamed Hamdy</strong>, 2Devs Game Studio combines over two decades of Unity,
+            Unreal Engine, DOTS, multiplayer, VR/XR, and custom tooling craftsmanship to build deeply
+            interactive simulation worlds—starting with <strong>Gaming Lounge Simulator</strong> and a
+            bold new unannounced project currently in active R&amp;D.
           </p>
 
           <div class="hero-actions">
-            <a href="#games" class="btn btn--gold">Explore Our Games →</a>
+            <a href="#projects" class="btn btn--gold">Explore Studio Projects →</a>
+            <a href="#spiral-showcase" class="btn btn--cyan">Spin 3D Showcase</a>
             <a href="#founders" class="btn btn--ghost">Meet the Founders</a>
           </div>
 
@@ -80,19 +87,19 @@
               <span class="hero-stat-label">Founders &amp; Architects</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-value">35<span>+</span></span>
-              <span class="hero-stat-label">Career Projects Shipped</span>
+              <span class="hero-stat-value">1</span>
+              <span class="hero-stat-label">Flagship In Production</span>
             </div>
             <div class="hero-stat">
-              <span class="hero-stat-value">Unity<span>/</span>UE</span>
-              <span class="hero-stat-label">Core Engine Stack</span>
+              <span class="hero-stat-value">1</span>
+              <span class="hero-stat-label">Unique Project On Way</span>
             </div>
           </div>
         </div>
 
         <aside class="studio-hero-card" aria-label="2Devs Studio overview">
           <div class="studio-hero-top">
-            <span class="hero-showcase-tag">Studio Profile // Est. by Two Senior Devs</span>
+            <span class="hero-showcase-tag">Studio Pipeline // 2026</span>
             <span class="hero-showcase-status">Active Production</span>
           </div>
 
@@ -124,7 +131,7 @@
               >
             </div>
             <div class="studio-spotlight-copy">
-              <span class="studio-spotlight-label">Now In Development</span>
+              <span class="studio-spotlight-label">Current Project</span>
               <h2>Gaming Lounge Simulator</h2>
               <p>Our flagship cozy retail &amp; arcade lounge sim featuring 600+ parody titles, living market trends, and a 75-node skill tree.</p>
               <a href="games/gaming-lounge-simulator.html" class="btn btn--gold">View Game Page →</a>
@@ -134,14 +141,14 @@
       </div>
     </section>
 
-    <!-- ═══ ABOUT THE STUDIO ══════════════════════════════════════════════ -->
+    <!-- ═══ WHO WE ARE ════════════════════════════════════════════════════ -->
     <section id="about" class="section section--alt">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">01 // Who We Are</span>
           <h2 class="section-title">Crafted by Engineers Who Love <em>Deep Systems</em></h2>
           <p class="section-lead">
-            2Devs Game Studio is lean by design: two senior architects handling every layer from gameplay
+            2Devs Game Studio is purposefully focused: two senior architects owning every layer from gameplay
             programming and AI state graphs to custom content pipelines and responsive UI polish.
           </p>
         </div>
@@ -151,7 +158,7 @@
             <span class="pillar-index">PILLAR 01</span>
             <h3>Deep Simulation &amp; Systems</h3>
             <p>
-              We love games where every number under the hood connects meaningfully—dynamic economies,
+              We design games where every number under the hood connects meaningfully—dynamic economies,
               deterministic market curves, autonomous customer behavior, and rewarding progression loops.
             </p>
           </article>
@@ -177,20 +184,20 @@
       </div>
     </section>
 
-    <!-- ═══ OUR GAMES CATALOG ═════════════════════════════════════════════ -->
-    <section id="games" class="section">
+    <!-- ═══ OUR PROJECTS (CURRENT + UPCOMING UNIQUE TEASER) ═══════════════ -->
+    <section id="projects" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">02 // Our Games</span>
-          <h2 class="section-title">Titles From <em>2Devs Studio</em></h2>
+          <span class="section-eyebrow">02 // Studio Pipeline</span>
+          <h2 class="section-title">Current &amp; <em>Upcoming Projects</em></h2>
           <p class="section-lead">
-            Every title we build gets its own dedicated showcase page with deep-dive feature breakdowns,
-            UI galleries, and catalog previews.
+            Explore our flagship game currently in production—and get an early signal on the original,
+            unannounced experience taking shape behind closed doors.
           </p>
         </div>
 
         <div class="games-catalog-grid">
-          <!-- Flagship Game Card -->
+          <!-- Current Project: Gaming Lounge Simulator -->
           <article class="game-showcase-card">
             <div class="game-showcase-media">
               <img
@@ -200,18 +207,19 @@
                 height="768"
                 loading="lazy"
               >
-              <span class="game-showcase-badge">In Active Development</span>
+              <span class="game-showcase-badge">Current Project</span>
             </div>
 
             <div class="game-showcase-body">
               <div>
-                <span class="section-eyebrow">Flagship Title · PC Simulation</span>
+                <span class="section-eyebrow">Flagship Title · In Active Development</span>
                 <h3>Gaming Lounge Simulator</h3>
               </div>
 
               <p>
-                Run your own stylized video-game retail store and arcade lounge. Order wholesale stock across
-                12 genres, forecast living market demand on your terminal PC, hire staff, and expand your shop.
+                Build and run your own stylized video-game retail store and arcade lounge. Stock 600+ parody
+                game cases across 12 genres, forecast living market demand on your terminal PC, hire staff,
+                and unlock a 75-node progression tree.
               </p>
 
               <div class="game-showcase-metrics">
@@ -229,31 +237,92 @@
             </div>
           </article>
 
-          <!-- Extensible Future Title Slot -->
-          <article class="game-mystery-card" aria-label="Upcoming studio project">
+          <!-- Upcoming Unique Project Teaser (Strictly Non-Exposed) -->
+          <article class="upcoming-teaser-card" aria-label="Upcoming unique project teaser">
             <div>
-              <span class="section-eyebrow section-eyebrow--cyan">Project Slot // 02</span>
-              <h3 style="margin-top: 8px;">Unannounced Project</h3>
+              <div class="upcoming-teaser-top">
+                <span class="section-eyebrow section-eyebrow--cyan">Project 02 // Confidential</span>
+                <span class="upcoming-status-pill">On The Way</span>
+              </div>
+
+              <h3 style="margin-top: 12px;">An Upcoming <span class="accent-cyan">Unique Project</span> Is On the Way</h3>
               <p style="margin-top: 10px;">
-                Alongside Gaming Lounge Simulator, 2Devs Studio keeps dedicated R&amp;D prototypes in active
-                incubation. Details and a dedicated game page will be revealed here when ready for announcement.
+                Alongside Gaming Lounge Simulator, 2Devs Game Studio is secretly developing an original,
+                unannounced project engineered to fuse deep simulation systems with a bold, high-stakes twist
+                unlike anything else on our slate.
               </p>
             </div>
 
+            <ul class="upcoming-pillars">
+              <li>Built on our next-gen modular AI &amp; economy architecture</li>
+              <li>Distinctive hybrid gameplay loop currently in closed R&amp;D</li>
+              <li>Full title, concept &amp; dedicated page reveal coming soon</li>
+            </ul>
+
             <div class="game-mystery-slot">
-              STATUS // CONFIDENTIAL R&amp;D — ANNOUNCEMENT PENDING
+              TRANSMISSION // UNDER WRAPS — FOLLOW 2DEVS STUDIO FOR THE REVEAL
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ═══ STUDIO ENGINEERING DNA ════════════════════════════════════════ -->
-    <section id="dna" class="section section--alt">
+    <!-- ═══ INTERACTIVE 3D SPIRAL CASE SHOWCASE ═══════════════════════════ -->
+    <section id="spiral-showcase" class="section section--alt spiral-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">03 // Studio Engineering DNA</span>
-          <h2 class="section-title">How We <em>Build Games</em></h2>
+          <span class="section-eyebrow">03 // Interactive 3D Showcase</span>
+          <h2 class="section-title">Spin Through Our <em>3D Game Cases</em></h2>
+          <p class="section-lead">
+            Drag to orbit or step through real 3D physical game cases from Gaming Lounge Simulator—each mapped
+            with front, spine, and back cover artwork. Click the front case to inspect its full box sheet.
+          </p>
+        </div>
+
+        <div class="spiral-stage" id="spiral-stage">
+          <canvas id="spiral-canvas" class="spiral-canvas" aria-label="Interactive 3D spiral carousel of game cases"></canvas>
+
+          <div class="spiral-top-badge">
+            <span class="spiral-hint">Drag to Rotate · Click Center Case to Inspect</span>
+            <span class="spiral-counter" id="spiral-counter">01 / 12</span>
+          </div>
+
+          <div class="spiral-hud">
+            <div class="spiral-hud-copy">
+              <span class="spiral-hud-genre" id="spiral-genre">Action · $60</span>
+              <h3 class="spiral-hud-title" id="spiral-title">Call of Doody</h3>
+              <p class="spiral-hud-desc" id="spiral-desc">
+                Fight through a globe-spanning campaign where every mission reshapes the balance of power.
+              </p>
+            </div>
+
+            <div class="spiral-hud-controls">
+              <button type="button" id="spiral-prev" class="spiral-nav-btn" aria-label="Previous 3D game case">← Prev</button>
+              <button type="button" id="spiral-next" class="spiral-nav-btn" aria-label="Next 3D game case">Next →</button>
+              <button
+                type="button"
+                id="spiral-inspect"
+                class="btn btn--gold"
+                data-lightbox-src="assets/covers/call-of-doody.png"
+                data-lightbox-title="Call of Doody (Action · $60)"
+                data-lightbox-caption="Fight through a globe-spanning campaign where every mission reshapes the balance of power."
+                data-lightbox-width="1262"
+                data-lightbox-height="848"
+              >
+                Inspect Cover
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ STUDIO ENGINEERING DNA ════════════════════════════════════════ -->
+    <section id="dna" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">04 // Studio Engineering DNA</span>
+          <h2 class="section-title">How We <em>Build Worlds</em></h2>
           <p class="section-lead">
             Backed by enterprise simulation, VR/XR, DOTS, and multiplayer engineering backgrounds, our technical
             foundation powers every project in the studio.
@@ -286,10 +355,10 @@
     </section>
 
     <!-- ═══ THE FOUNDERS ══════════════════════════════════════════════════ -->
-    <section id="founders" class="section">
+    <section id="founders" class="section section--alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow section-eyebrow--cyan">04 // The Founders</span>
+          <span class="section-eyebrow section-eyebrow--cyan">05 // The Founders</span>
           <h2 class="section-title">Meet the <span class="accent-cyan">2 Devs</span></h2>
           <p class="section-lead">
             2Devs Game Studio is led by two senior gameplay developers and systems architects with complementary
@@ -403,12 +472,12 @@
       </div>
     </section>
 
-    <!-- ═══ CONTACT ═══════════════════════════════════════════════════════ -->
-    <section id="contact" class="section section--alt">
+    <!-- ═══ COMPANY CONTACT ═══════════════════════════════════════════════ -->
+    <section id="contact" class="section">
       <div class="container">
         <div class="contact-strip">
           <div>
-            <span class="section-eyebrow">05 // Studio Contact</span>
+            <span class="section-eyebrow">06 // Studio Contact</span>
             <h2 class="section-title" style="margin-top: 6px; margin-bottom: 10px;">
               Talk With <em>2Devs Studio</em>
             </h2>
@@ -446,6 +515,21 @@
     </div>
   </footer>
 
+  <!-- ═══ LIGHTBOX DIALOG (light-dismiss-a-dialog) ══════════════════════ -->
+  <dialog id="media-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <h2 class="lightbox-title" id="lightbox-title">Preview</h2>
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Expanded media preview">
+      </div>
+      <div class="lightbox-foot" id="lightbox-caption"></div>
+    </div>
+  </dialog>
+
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/studio-3d.js"></script>
 </body>
 </html>
