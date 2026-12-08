@@ -153,21 +153,29 @@ button {
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  scroll-target-group: auto;
 }
 
 .site-nav a {
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-pill);
+  border: 1px solid transparent;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--text-soft);
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav a:is(:target-current, .target-current) {
   color: var(--text);
   background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.site-nav .nav-mobile-cta {
+  display: none;
 }
 
 .header-actions {
@@ -205,7 +213,7 @@ button {
     align-items: stretch;
     gap: 0.35rem;
     padding: 1rem 1.25rem 1.5rem;
-    background: rgba(13, 17, 26, 0.98);
+    background: var(--bg-elevated);
     border-bottom: 1px solid var(--border-strong);
     box-shadow: var(--shadow-card);
   }
@@ -218,6 +226,11 @@ button {
     padding: 0.75rem 1rem;
     border-radius: var(--radius-sm);
     font-size: 1rem;
+  }
+
+  .site-nav .nav-mobile-cta {
+    display: inline-flex;
+    margin-top: 0.5rem;
   }
 }
 
@@ -288,6 +301,8 @@ button {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--text-soft);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .badge--amber {
@@ -306,6 +321,16 @@ button {
   border-color: rgba(52, 211, 153, 0.42);
   background: rgba(52, 211, 153, 0.14);
   color: #a7f3d0;
+}
+
+.badge--link {
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.badge--emerald.badge--link:hover {
+  background: rgba(52, 211, 153, 0.24);
+  border-color: var(--emerald);
+  transform: translateY(-1px);
 }
 
 .badge--violet {
@@ -394,9 +419,9 @@ button {
 }
 
 .hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
@@ -444,7 +469,7 @@ button {
 /* ── Featured Game & Teaser Cards ────────────────────────────────── */
 .games-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.5rem;
   align-items: stretch;
 }
@@ -459,12 +484,14 @@ button {
 
 .featured-game {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
 }
 
 .featured-game-media {
   position: relative;
-  min-height: 280px;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
   background: var(--bg-elevated);
 }
 
@@ -484,7 +511,8 @@ button {
 }
 
 .featured-game-body h3,
-.teaser-card h3 {
+.teaser-card h3,
+.teaser-strip h3 {
   margin: 0.75rem 0 0;
   font-family: var(--font-display);
   font-size: 1.55rem;
@@ -492,7 +520,8 @@ button {
 }
 
 .featured-game-body p,
-.teaser-card p {
+.teaser-card p,
+.teaser-strip p {
   margin: 0.75rem 0 0;
   color: var(--text-muted);
 }
@@ -515,20 +544,40 @@ button {
   color: var(--text-soft);
 }
 
-.teaser-card {
+.teaser-card,
+.teaser-strip {
   background:
     radial-gradient(circle at 85% 15%, rgba(129, 140, 248, 0.16), transparent 55%),
     var(--surface);
   border-color: rgba(129, 140, 248, 0.28);
 }
 
+.teaser-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.35rem clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.teaser-strip h3 {
+  margin-top: 0.55rem;
+  font-size: 1.25rem;
+}
+
+.teaser-strip p {
+  margin-top: 0.4rem;
+  font-size: 0.94rem;
+}
+
 .teaser-wireframe {
-  padding: 1.1rem;
+  padding: 0.85rem 1.05rem;
   border-radius: var(--radius-md);
   border: 1px dashed rgba(129, 140, 248, 0.4);
   background: rgba(8, 10, 15, 0.55);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
+  line-height: 1.55;
   color: #c7d2fe;
 }
 
@@ -1050,6 +1099,7 @@ dialog.lightbox::backdrop {
   .hero-grid,
   .games-grid,
   .featured-game,
+  .teaser-strip,
   .showcase-row,
   .team-grid,
   .contact-grid {
@@ -1075,6 +1125,11 @@ dialog.lightbox::backdrop {
 }
 
 @media (max-width: 640px) {
+  .hero-meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
   .loop-grid,
   .gallery-grid,
   .roadmap-grid {
@@ -1127,6 +1182,11 @@ dialog.lightbox::backdrop {
 
   a {
     color: LinkText;
+  }
+
+  .site-nav a[aria-current="page"],
+  .site-nav a:is(:target-current, .target-current) {
+    border-color: CanvasText;
   }
 
   :focus-visible {

@@ -1,6 +1,6 @@
 # 2DevsStudio
 
-**From Gamer to Gamers** — Official website for **2DevsStudio**, hosted on GitHub Pages at `2devsstudio.com`.
+**From Gamers to Gamers** — Official website for **2DevsStudio**, hosted on GitHub Pages at `2devsstudio.com`.
 
 ## Structure
 

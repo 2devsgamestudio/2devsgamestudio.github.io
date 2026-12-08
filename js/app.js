@@ -193,4 +193,59 @@
       }, 3000);
     });
   }
+
+  // ── 4. Scrollspy Navigation ──────────────────────────────────────
+  if (siteNav) {
+    const navAnchors = Array.from(siteNav.querySelectorAll('a[href^="#"]'));
+    const sections = navAnchors
+      .map((link) => {
+        const id = link.getAttribute('href')?.slice(1);
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
+
+    if (navAnchors.length > 0 && sections.length > 0) {
+      if (CSS.supports('scroll-target-group: auto')) {
+        const syncAriaCurrent = () => {
+          const currentLink = siteNav.querySelector('a:target-current');
+          if (!currentLink) return;
+          navAnchors.forEach((link) => {
+            if (link === currentLink) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        syncAriaCurrent();
+        document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+      } else {
+        const setActiveLink = (activeId) => {
+          navAnchors.forEach((link) => {
+            const isActive = link.getAttribute('href') === `#${activeId}`;
+            link.classList.toggle('target-current', isActive);
+            if (isActive) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+              }
+            }
+          },
+          { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+      }
+    }
+  }
 })();
