@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151b2b"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="14" y1="18" x2="36" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="30" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer angled hexagon tile -->
+  <path d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z" fill="url(#bgGrad)" stroke="#263149" stroke-width="2"/>
+  <path d="M32 6.5L53.8 19.1V44.9L32 57.5L10.2 44.9V19.1L32 6.5Z" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <!-- Stylized "2" chevron spark (Amber) -->
+  <path d="M16.5 23.5C16.5 20.4 19 18.2 22.8 18.2H29.4C31.7 18.2 33.4 19.7 33.4 22C33.4 24.1 32 25.7 29.8 27.1L22.6 31.8C21.2 32.7 20.6 33.7 20.6 35.1H32.2V39.8H16.2V35.2C16.2 32.1 17.6 29.9 20.6 28L27.1 23.8C28.1 23.2 28.5 22.7 28.5 22.1C28.5 21.5 28 21.1 27.2 21.1H21.8C20.8 21.1 20.2 21.7 20.2 22.8V24.2H16.5V23.5Z" fill="url(#amberGrad)"/>
+  <!-- Stylized "D" blade / play-wing (Cyan-Indigo) -->
+  <path d="M35.5 18.2H42.2C47.7 18.2 51 22.3 51 29C51 35.7 47.7 39.8 42.2 39.8H35.5V18.2ZM40.3 22.7V35.3H42.1C44.9 35.3 46.2 32.9 46.2 29C46.2 25.1 44.9 22.7 42.1 22.7H40.3Z" fill="url(#cyanGrad)"/>
+  <!-- Controller spark bar below -->
+  <rect x="17" y="43.5" width="14" height="3.2" rx="1.6" fill="#f59e0b"/>
+  <rect x="34" y="43.5" width="13" height="3.2" rx="1.6" fill="#38bdf8"/>
+</svg>

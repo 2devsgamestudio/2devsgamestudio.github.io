@@ -1,197 +1,455 @@
 <!DOCTYPE html>
-<html lang="en" data-time="day">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2Devs Game Studio — Interactive 3D Studio</title>
-  <meta name="description" content="Explore the interactive 3D studio floor of 2Devs Game Studio. Discover our flagship project Gaming Lounge Simulator, our upcoming unannounced project, our leadership, and open roles.">
-  <meta property="og:title" content="2Devs Game Studio — Interactive 3D Studio">
-  <meta property="og:description" content="An interactive 3D game development studio experience. Explore Gaming Lounge Simulator, Project 02 in R&amp;D, and our growing studio.">
+  <title>2DevsStudio — From Gamer to Gamers</title>
+  <meta name="description" content="2DevsStudio is an independent game studio by Omar AbdElzaher Sleam and Mohamed Hamdy, crafting games From Gamer to Gamers. Discover Gaming Lounge - Games Store Simulator.">
+  <meta property="og:title" content="2DevsStudio — From Gamer to Gamers">
+  <meta property="og:description" content="Independent game studio building Gaming Lounge - Games Store Simulator (Coming Soon on Steam &amp; itch.io) and an upcoming unannounced project.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/screenshots/main-menu.jpg">
+  <meta property="og:image" content="assets/media/01-cover-active-store.jpg">
 
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="world-body">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Full-Viewport 3D Studio Floor -->
-  <canvas id="world-canvas" aria-label="Interactive 3D studio floor of 2Devs Game Studio"></canvas>
-
-  <!-- Loading Overlay -->
-  <div id="world-loader" class="world-loader" role="status" aria-live="polite">
-    <div class="world-loader-card">
-      <strong>Entering 2Devs Game Studio…</strong>
-      <span>Loading 3D studio architecture &amp; props</span>
-    </div>
-  </div>
-
-  <!-- Top Floating HUD -->
-  <header class="hud-top">
-    <div class="hud-pill-group">
-      <a href="index.html" class="brand-mark">
-        <span class="brand-cube" aria-hidden="true">2D</span>
-        2Devs <span>Studio</span>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand-link" aria-label="2DevsStudio Home">
+        <svg viewBox="0 0 64 64" width="38" height="38" fill="none" aria-hidden="true">
+          <path d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z" fill="#10141f" stroke="#263149" stroke-width="2"/>
+          <path d="M16.5 23.5C16.5 20.4 19 18.2 22.8 18.2H29.4C31.7 18.2 33.4 19.7 33.4 22C33.4 24.1 32 25.7 29.8 27.1L22.6 31.8C21.2 32.7 20.6 33.7 20.6 35.1H32.2V39.8H16.2V35.2C16.2 32.1 17.6 29.9 20.6 28L27.1 23.8C28.1 23.2 28.5 22.7 28.5 22.1C28.5 21.5 28 21.1 27.2 21.1H21.8C20.8 21.1 20.2 21.7 20.2 22.8V24.2H16.5V23.5Z" fill="#fbbf24"/>
+          <path d="M35.5 18.2H42.2C47.7 18.2 51 22.3 51 29C51 35.7 47.7 39.8 42.2 39.8H35.5V18.2ZM40.3 22.7V35.3H42.1C44.9 35.3 46.2 32.9 46.2 29C46.2 25.1 44.9 22.7 42.1 22.7H40.3Z" fill="#38bdf8"/>
+          <rect x="17" y="43.5" width="14" height="3.2" rx="1.6" fill="#f59e0b"/>
+          <rect x="34" y="43.5" width="13" height="3.2" rx="1.6" fill="#38bdf8"/>
+        </svg>
+        <span class="brand-wordmark">2Devs<span>Studio</span></span>
       </a>
-    </div>
 
-    <div class="hud-pill-group">
-      <div class="time-switch" role="group" aria-label="Studio lighting preset">
-        <button type="button" class="time-btn is-active" data-time-btn="day">Day</button>
-        <button type="button" class="time-btn" data-time-btn="golden">Golden</button>
-        <button type="button" class="time-btn" data-time-btn="night">Night</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Studio</a>
+        <a href="#games">Games</a>
+        <a href="games/gaming-lounge.html">Gaming Lounge</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer" class="btn btn--cyan btn--sm header-cta">
+          Join Discord ↗
+        </a>
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
       </div>
-
-      <button type="button" id="scene-motion-toggle" class="hud-btn">Pause 3D</button>
-      <a href="games/gaming-lounge-simulator.html" class="btn btn--gold hud-link-desktop" style="padding: 6px 14px; font-size: 0.78rem;">
-        Gaming Lounge ↗
-      </a>
     </div>
   </header>
 
-  <!-- 3D Projected Hotspot Pins -->
-  <div id="world-pins" class="world-pins" aria-label="3D studio zone pins"></div>
+  <main id="main">
+    <!-- ── Hero ──────────────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge badge--amber">
+            <span class="dot" aria-hidden="true"></span>
+            From Gamer to Gamers
+          </span>
 
-  <!-- Contextual Station Panel -->
-  <aside id="station-panel" class="station-panel" aria-live="polite">
-    <!-- Station 1: Studio Overview -->
-    <section class="station-card" data-panel="overview">
-      <span class="mono-badge mono-badge--accent">Cairo · Independent Game Studio</span>
-      <h1>Welcome to 2Devs Game Studio</h1>
-      <p>
-        We build deeply interactive, systems-driven games with custom tools, expressive AI, and tactile
-        player feel—anchored by veteran architects and actively growing our team.
-      </p>
-      <div class="station-actions">
-        <button type="button" class="btn btn--gold" data-jump-station="game">Inspect Current Game →</button>
-        <button type="button" class="btn" data-jump-station="upcoming">Project 02 Teaser</button>
-      </div>
-      <div class="orbit-hint">
-        Drag to orbit · Scroll to zoom · Click pins or press ← / →
-      </div>
-    </section>
+          <h1 class="hero-title">
+            Two Veteran Devs Building <span class="accent">Systems-Driven</span> Worlds.
+          </h1>
 
-    <!-- Station 2: Current Project -->
-    <section class="station-card" data-panel="game" hidden>
-      <span class="mono-badge mono-badge--gold">Current Project · In Production</span>
-      <h2>Gaming Lounge Simulator</h2>
-      <div class="station-thumb">
-        <img
-          src="assets/screenshots/main-menu.jpg"
-          alt="Gaming Lounge Simulator storefront and main menu"
-          fetchpriority="high"
-          width="1365"
-          height="768"
-        >
-      </div>
-      <p>
-        Open and run your own stylized video-game store and arcade lounge—forecasting living genre
-        demand on your shop PC, customizing finishes, managing staff, and unlocking a 75-node skill tree.
-      </p>
-      <div class="station-actions">
-        <a href="games/gaming-lounge-simulator.html" class="btn btn--gold">Open Full Game Page →</a>
-      </div>
-    </section>
+          <p class="lead">
+            2DevsStudio is an independent game studio founded by Omar AbdElzaher Sleam and Mohamed Hamdy—two
+            developers with 10+ years of experience crafting games across multiple genres for PC, mobile, and VR.
+          </p>
 
-    <!-- Station 3: Upcoming Unique Project -->
-    <section class="station-card" data-panel="upcoming" hidden>
-      <span class="mono-badge mono-badge--coral">Project 02 · Confidential R&amp;D</span>
-      <h2>An Upcoming Unique Project Is On the Way</h2>
-      <p>
-        Inside our R&amp;D lab, we are actively prototyping a second original title that blends deep
-        simulation systems with a bold, unexpected gameplay twist.
-      </p>
-      <ul class="station-list">
-        <li>Built on our shared Unity AI &amp; economy architecture</li>
-        <li>Distinctive new loop currently kept under wraps</li>
-        <li>Full reveal and dedicated game page coming soon</li>
-      </ul>
-      <div class="station-actions">
-        <button type="button" class="btn btn--accent" data-jump-station="contact">Follow Updates →</button>
-      </div>
-    </section>
+          <div class="hero-actions">
+            <a href="games/gaming-lounge.html" class="btn btn--primary">Explore Gaming Lounge →</a>
+            <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer" class="btn btn--cyan">
+              Join Our Discord ↗
+            </a>
+          </div>
 
-    <!-- Station 4: Leadership & Growing Team -->
-    <section class="station-card" data-panel="team" hidden>
-      <span class="mono-badge mono-badge--accent">Leadership &amp; Growing Team</span>
-      <h2>Built to Scale</h2>
-      <p>
-        Guided by two co-founders with 20+ combined years shipping Unity, DOTS, Unreal, VR/XR, and
-        multiplayer games—and actively welcoming new talent.
-      </p>
-
-      <div class="mini-leader">
-        <div class="mini-leader-head">
-          <strong>Omar AbdElzaher Sleam</strong>
-          <span>Co-Founder · Systems Architect</span>
+          <div class="hero-meta">
+            <div class="hero-stat">
+              <strong>10+ Years</strong>
+              <span>Experience each across game genres</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Unity 6</strong>
+              <span>Flagship Windows PC simulator</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Coming Soon</strong>
+              <span>Steam &amp; itch.io</span>
+            </div>
+          </div>
         </div>
-        <div class="mini-links">
-          <a href="https://omar92.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-          <a href="https://github.com/omar92" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/omarsleam" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://x.com/oomar92" target="_blank" rel="noopener noreferrer">X</a>
-        </div>
-      </div>
 
-      <div class="mini-leader">
-        <div class="mini-leader-head">
-          <strong>Mohamed Hamdy</strong>
-          <span>Co-Founder · Lead Architect</span>
-        </div>
-        <div class="mini-links">
-          <a href="https://m-hamdy23.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-          <a href="https://github.com/M-Hamdy23" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/mo-hamdy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
-
-      <div class="station-actions">
-        <a href="mailto:info@2devsstudio.com?subject=Careers%20at%202Devs%20Studio" class="btn btn--gold">We're Hiring — Join Us →</a>
+        <figure class="media-frame" style="margin: 0;">
+          <img
+            src="assets/media/01-cover-active-store.jpg"
+            alt="Inside Gaming Lounge - Games Store Simulator showing shelves stocked with parody game cases and shoppers browsing"
+            fetchpriority="high"
+            width="1600"
+            height="896"
+          >
+          <figcaption class="media-frame-caption">
+            <span><strong>Gaming Lounge</strong> — Games Store Simulator</span>
+            <span class="badge badge--amber">In Development</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Station 5: Company Contact -->
-    <section class="station-card" data-panel="contact" hidden>
-      <span class="mono-badge">Studio Desk</span>
-      <h2>Talk With 2Devs Studio</h2>
-      <p>
-        For publishing, press kits, partnerships, or studio careers, write directly to our team.
-      </p>
-      <div class="station-actions">
-        <a href="mailto:info@2devsstudio.com" class="btn btn--gold">info@2devsstudio.com →</a>
-        <a href="games/gaming-lounge-simulator.html" class="btn">Gaming Lounge Page</a>
-      </div>
-      <div class="credit-note">
-        3D studio furniture &amp; character models by
-        <a href="https://polyfork.dev" target="_blank" rel="noopener noreferrer">Polyfork</a> (CC BY 4.0).
+    <!-- ── Games & Teaser ────────────────────────────────────────────── -->
+    <section id="games" class="section section--tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--cyan">Our Slate</span>
+            <h2 class="section-title">What We Are Building</h2>
+            <p class="lead">
+              Hands-on gameplay loops, deep simulation systems, and playful worlds crafted from gamer to gamers.
+            </p>
+          </div>
+          <a href="games/gaming-lounge.html" class="btn">Full Game Page →</a>
+        </div>
+
+        <div class="games-grid">
+          <article class="card featured-game reveal">
+            <div class="featured-game-media">
+              <img
+                src="assets/media/15-summary-shop.jpg"
+                alt="Gaming Lounge storefront and interior showcase"
+                loading="lazy"
+                width="1600"
+                height="900"
+              >
+            </div>
+            <div class="featured-game-body">
+              <div>
+                <span class="badge badge--amber">Coming Soon · Steam &amp; itch.io</span>
+                <h3>Gaming Lounge - Games Store Simulator</h3>
+                <p>
+                  Games Shop is a video game retail simulator where you turn a small store into the ultimate
+                  hangout for gamers. Read the hype, stock the next hit, and build the game store you’d want
+                  to hang out in.
+                </p>
+              </div>
+
+              <ul class="pill-list" aria-label="Game highlights">
+                <li>Windows PC</li>
+                <li>Unity 6</li>
+                <li>600 Parody Titles</li>
+                <li>12 Genres</li>
+                <li>Arcade Hangout</li>
+              </ul>
+
+              <div class="contact-actions">
+                <a href="games/gaming-lounge.html" class="btn btn--primary">View Features &amp; Media →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card teaser-card reveal">
+            <div>
+              <span class="badge badge--violet">In the Works · Unannounced</span>
+              <h3>New Project Teaser</h3>
+              <p>
+                Alongside Gaming Lounge, a brand-new unannounced project is currently in the works at 2DevsStudio.
+              </p>
+            </div>
+
+            <div class="teaser-wireframe">
+              <div>// STUDIO LAB STATUS</div>
+              <div>PROJECT: CONFIDENTIAL</div>
+              <div>STAGE: EARLY PROTOTYPING</div>
+              <div>UPDATES: DISCORD COMMUNITY</div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer" class="btn btn--cyan">
+                Follow Updates on Discord ↗
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
-  </aside>
 
-  <!-- Show/Hide Side Panel Toggle -->
-  <div class="panel-toggle-wrap">
-    <button type="button" id="panel-toggle" class="hud-btn">Hide Info</button>
-  </div>
+    <!-- ── Spotlight Snapshots ───────────────────────────────────────── -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--amber">Inside Gaming Lounge</span>
+            <h2 class="section-title">Forecast, Customize &amp; Grow the Hangout</h2>
+            <p class="lead">
+              Every corner of the store responds to your choices—from anticipating seasonal genre surges to
+              curating shelves and arcade corners.
+            </p>
+          </div>
+          <a href="games/gaming-lounge.html#gallery" class="btn">See All Screenshots →</a>
+        </div>
 
-  <!-- Bottom Floating Station Dock -->
-  <nav class="station-dock" aria-label="Studio 3D tour stations">
-    <button type="button" class="dock-btn is-active" data-station="overview">01 Studio</button>
-    <button type="button" class="dock-btn" data-station="game">02 Gaming Lounge</button>
-    <button type="button" class="dock-btn" data-station="upcoming">03 Project 02</button>
-    <button type="button" class="dock-btn" data-station="team">04 Team &amp; Careers</button>
-    <button type="button" class="dock-btn" data-station="contact">05 Contact</button>
-  </nav>
+        <div class="gallery-grid">
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="assets/media/06-demand-forecast.jpg"
+              data-lightbox-title="Genre Demand Forecast"
+              data-lightbox-caption="Track upcoming releases and seasonal events like Halloween to stock the genres shoppers want before the rush."
+              data-lightbox-alt="In-game computer screen showing genre demand forecasts"
+              data-lightbox-width="1600"
+              data-lightbox-height="900"
+              aria-label="Expand Genre Demand Forecast screenshot"
+            >
+              <img
+                src="assets/media/06-demand-forecast.jpg"
+                alt="In-game computer screen showing genre demand forecasts"
+                loading="lazy"
+                width="1600"
+                height="900"
+              >
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption"><strong>Read the Hype</strong> — Forecast new releases and seasonal events</div>
+          </article>
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
-  <script type="module" src="js/world-3d.js"></script>
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="assets/media/08-parodies-in-hand.jpg"
+              data-lightbox-title="600 Authored Parody Titles"
+              data-lightbox-caption="Stock shelves with 600 authored parody games across 12 genres, including Dark Bowls, Minecart, and The Snitcher 3."
+              data-lightbox-alt="Player holding boxed parody video games inside the store"
+              data-lightbox-width="1600"
+              data-lightbox-height="900"
+              aria-label="Expand Parody Game Cases screenshot"
+            >
+              <img
+                src="assets/media/08-parodies-in-hand.jpg"
+                alt="Player holding boxed parody video games inside the store"
+                loading="lazy"
+                width="1600"
+                height="900"
+              >
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption"><strong>Parody Catalog</strong> — 600 authored titles across 12 genres</div>
+          </article>
+
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="assets/media/05-gamer-hangout.jpg"
+              data-lightbox-title="Turn Your Shop into a Gamer Hangout"
+              data-lightbox-caption="Expand your storefront, add arcade machines, and customize wall, floor, and shelf finishes."
+              data-lightbox-alt="Customized game shop interior with arcade corner and customers"
+              data-lightbox-width="1600"
+              data-lightbox-height="900"
+              aria-label="Expand Gamer Hangout screenshot"
+            >
+              <img
+                src="assets/media/05-gamer-hangout.jpg"
+                alt="Customized game shop interior with arcade corner and customers"
+                loading="lazy"
+                width="1600"
+                height="900"
+              >
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption"><strong>Gamer Hangout</strong> — Arcade corners &amp; deep shop customization</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Team ──────────────────────────────────────────────────────── -->
+    <section id="team" class="section section--tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--amber">The Team</span>
+            <h2 class="section-title">Two Developers, 10+ Years Each</h2>
+            <p class="lead">
+              We have built and shipped games across many genres—combining deep systems architecture with
+              hands-on gameplay craft.
+            </p>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <div>
+              <div class="team-head">
+                <div>
+                  <h3>Omar AbdElzaher Sleam</h3>
+                  <div class="team-role">Co-Founder · Systems Architect · 10+ Years Experience</div>
+                </div>
+                <div class="team-avatar" aria-hidden="true">OS</div>
+              </div>
+              <p class="team-bio">
+                Cross-platform Unity developer with a focus on multiplayer and VR, engineering scalable gameplay
+                and simulation architectures across diverse game types.
+              </p>
+            </div>
+            <div class="social-row">
+              <a class="social-chip" href="https://omar92.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+              <a class="social-chip" href="https://github.com/omar92" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="social-chip" href="https://www.linkedin.com/in/omarsleam" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="social-chip" href="https://x.com/oomar92" target="_blank" rel="noopener noreferrer">X ↗</a>
+            </div>
+          </article>
+
+          <article class="team-card reveal">
+            <div>
+              <div class="team-head">
+                <div>
+                  <h3>Mohamed Hamdy</h3>
+                  <div class="team-role">Co-Founder · Lead Architect · 10+ Years Experience</div>
+                </div>
+                <div class="team-avatar" aria-hidden="true">MH</div>
+              </div>
+              <p class="team-bio">
+                Senior game developer specializing in gameplay systems and multiplayer architecture for PC,
+                mobile, and VR—turning complex mechanics into responsive player experiences.
+              </p>
+            </div>
+            <div class="social-row">
+              <a class="social-chip" href="https://m-hamdy23.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+              <a class="social-chip" href="https://github.com/M-Hamdy23" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="social-chip" href="https://www.linkedin.com/in/mo-hamdy" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="shared-credit reveal">
+          <span>
+            <strong>Previous Collaboration:</strong> Worked together on <em>Highstreet: Calamity</em>—featured by Unity.
+          </span>
+          <span class="badge badge--emerald">Unity Featured Work</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact & Community ───────────────────────────────────────── -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--cyan">Get in Touch</span>
+            <h2 class="section-title">Connect With 2DevsStudio</h2>
+            <p class="lead">
+              Reach out directly by email or jump into our Discord server to follow development updates and
+              upcoming playtests.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <div>
+              <span class="badge badge--amber">Studio Email</span>
+              <h3>info@2devsstudio.com</h3>
+              <p>
+                For press inquiries, publishing conversations, partnerships, or direct studio questions.
+              </p>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:info@2devsstudio.com" class="btn btn--primary">Send Email →</a>
+              <button type="button" id="copy-email-btn" class="btn" data-email="info@2devsstudio.com">
+                Copy Email
+              </button>
+              <span id="copy-email-status" class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="contact-card contact-card--discord reveal">
+            <div>
+              <span class="badge badge--cyan">Community</span>
+              <h3>Join the 2DevsStudio Discord</h3>
+              <p>
+                Follow Gaming Lounge milestones, chat with the devs, and catch early updates on our next
+                unannounced project.
+              </p>
+            </div>
+            <div class="contact-actions">
+              <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer" class="btn btn--cyan">
+                Join Discord Server ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true">
+          <path d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z" fill="#10141f" stroke="#263149" stroke-width="2"/>
+          <path d="M16.5 23.5C16.5 20.4 19 18.2 22.8 18.2H29.4C31.7 18.2 33.4 19.7 33.4 22C33.4 24.1 32 25.7 29.8 27.1L22.6 31.8C21.2 32.7 20.6 33.7 20.6 35.1H32.2V39.8H16.2V35.2C16.2 32.1 17.6 29.9 20.6 28L27.1 23.8C28.1 23.2 28.5 22.7 28.5 22.1C28.5 21.5 28 21.1 27.2 21.1H21.8C20.8 21.1 20.2 21.7 20.2 22.8V24.2H16.5V23.5Z" fill="#fbbf24"/>
+          <path d="M35.5 18.2H42.2C47.7 18.2 51 22.3 51 29C51 35.7 47.7 39.8 42.2 39.8H35.5V18.2ZM40.3 22.7V35.3H42.1C44.9 35.3 46.2 32.9 46.2 29C46.2 25.1 44.9 22.7 42.1 22.7H40.3Z" fill="#38bdf8"/>
+          <rect x="17" y="43.5" width="14" height="3.2" rx="1.6" fill="#f59e0b"/>
+          <rect x="34" y="43.5" width="13" height="3.2" rx="1.6" fill="#38bdf8"/>
+        </svg>
+        <span class="brand-wordmark">2Devs<span>Studio</span></span>
+      </a>
+
+      <div class="footer-links">
+        <a href="games/gaming-lounge.html">Gaming Lounge</a>
+        <a href="#team">Team</a>
+        <a href="mailto:info@2devsstudio.com">info@2devsstudio.com</a>
+        <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+
+      <div class="footer-note">From Gamer to Gamers · © 2DevsStudio</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal Dialog -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title" class="lightbox-title">Screenshot</h2>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Previous image">← Prev</button>
+        <button type="button" id="lightbox-next" class="lightbox-btn" aria-label="Next image">Next →</button>
+        <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Close dialog">Close ✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-footer">
+      <span id="lightbox-caption"></span>
+      <span id="lightbox-counter" class="lightbox-counter"></span>
+    </div>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
 </body>
 </html>

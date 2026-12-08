@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Lounge - Games Store Simulator — 2DevsStudio</title>
+  <meta name="description" content="Gaming Lounge - Games Store Simulator by 2DevsStudio: a first-person video game retail simulator where you turn a small store into the ultimate hangout for gamers.">
+  <meta property="og:title" content="Gaming Lounge - Games Store Simulator — 2DevsStudio">
+  <meta property="og:description" content="Read the hype, stock the next hit, and build the game store you'd want to hang out in. Coming Soon on Steam &amp; itch.io.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/media/01-cover-active-store.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="../index.html" class="brand-link" aria-label="2DevsStudio Home">
+        <svg viewBox="0 0 64 64" width="38" height="38" fill="none" aria-hidden="true">
+          <path d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z" fill="#10141f" stroke="#263149" stroke-width="2"/>
+          <path d="M16.5 23.5C16.5 20.4 19 18.2 22.8 18.2H29.4C31.7 18.2 33.4 19.7 33.4 22C33.4 24.1 32 25.7 29.8 27.1L22.6 31.8C21.2 32.7 20.6 33.7 20.6 35.1H32.2V39.8H16.2V35.2C16.2 32.1 17.6 29.9 20.6 28L27.1 23.8C28.1 23.2 28.5 22.7 28.5 22.1C28.5 21.5 28 21.1 27.2 21.1H21.8C20.8 21.1 20.2 21.7 20.2 22.8V24.2H16.5V23.5Z" fill="#fbbf24"/>
+          <path d="M35.5 18.2H42.2C47.7 18.2 51 22.3 51 29C51 35.7 47.7 39.8 42.2 39.8H35.5V18.2ZM40.3 22.7V35.3H42.1C44.9 35.3 46.2 32.9 46.2 29C46.2 25.1 44.9 22.7 42.1 22.7H40.3Z" fill="#38bdf8"/>
+          <rect x="17" y="43.5" width="14" height="3.2" rx="1.6" fill="#f59e0b"/>
+          <rect x="34" y="43.5" width="13" height="3.2" rx="1.6" fill="#38bdf8"/>
+        </svg>
+        <span class="brand-wordmark">2Devs<span>Studio</span></span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Game page navigation">
+        <a href="../index.html">← Studio</a>
+        <a href="#loop">Gameplay Loop</a>
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer" class="btn btn--cyan btn--sm header-cta">
+          Join Discord ↗
+        </a>
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ── Game Hero ─────────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge badge--amber">
+            <span class="dot" aria-hidden="true"></span>
+            Under Development · Coming Soon
+          </span>
+
+          <h1 class="hero-title">
+            Gaming Lounge <span class="accent">Games Store Simulator</span>
+          </h1>
+
+          <p class="lead">
+            Games Shop is a video game retail simulator where you turn a small store into the ultimate hangout
+            for gamers. Read the hype, stock the next hit, and build the game store you’d want to hang out in.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#loop" class="btn btn--primary">See Gameplay Loop →</a>
+            <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer" class="btn btn--cyan">
+              Follow Demo &amp; Steam Updates ↗
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-stat">
+              <strong>Steam &amp; itch.io</strong>
+              <span>Coming Soon · Windows PC</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Unity 6</strong>
+              <span>First-person retail sim</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Public Demo</strong>
+              <span>In preparation</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-frame" style="margin: 0;">
+          <img
+            src="../assets/media/01-cover-active-store.jpg"
+            alt="Gaming Lounge active store floor with shelves, displays, and customers"
+            fetchpriority="high"
+            width="1600"
+            height="896"
+          >
+          <figcaption class="media-frame-caption">
+            <span>Run your own game store. Turn it into a gamer hangout.</span>
+            <span class="badge badge--cyan">Windows PC</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── 6-Step Gameplay Loop ──────────────────────────────────────── -->
+    <section id="loop" class="section section--tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--amber">Gameplay</span>
+            <h2 class="section-title">A Day at the Game Store</h2>
+            <p class="lead">
+              Every trading day connects market foresight, physical deliveries, hands-on checkout, and smart
+              reinvestment. Click any clip to inspect it up close.
+            </p>
+          </div>
+        </div>
+
+        <div class="loop-grid">
+          <article class="loop-card reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/04-01-read-the-market.gif"
+              data-lightbox-title="01 · Read the Market"
+              data-lightbox-caption="Check your in-store computer to see which genres are trending and plan ahead."
+              data-lightbox-alt="Animated gameplay clip of reading genre market demand on the shop PC"
+              data-lightbox-width="480"
+              data-lightbox-height="270"
+              aria-label="Expand 01 Read the Market gameplay clip"
+            >
+              <img
+                src="../assets/media/04-01-read-the-market.gif"
+                alt="Animated gameplay clip of reading genre market demand on the shop PC"
+                loading="lazy"
+                width="480"
+                height="270"
+              >
+              <span class="media-trigger-hint">GIF</span>
+            </button>
+            <div class="loop-card-body">
+              <div class="loop-step-num">01 / READ THE MARKET</div>
+              <h3>See which genres are in demand</h3>
+              <p>Track genre trends, new releases, and seasonal spikes before placing your next stock order.</p>
+            </div>
+          </article>
+
+          <article class="loop-card reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/04-02-order-games.gif"
+              data-lightbox-title="02 · Order Games"
+              data-lightbox-caption="Browse your wholesale supplier and order boxed titles across twelve genres."
+              data-lightbox-alt="Animated gameplay clip of ordering video games from the supplier"
+              data-lightbox-width="480"
+              data-lightbox-height="270"
+              aria-label="Expand 02 Order Games gameplay clip"
+            >
+              <img
+                src="../assets/media/04-02-order-games.gif"
+                alt="Animated gameplay clip of ordering video games from the supplier"
+                loading="lazy"
+                width="480"
+                height="270"
+              >
+              <span class="media-trigger-hint">GIF</span>
+            </button>
+            <div class="loop-card-body">
+              <div class="loop-step-num">02 / ORDER GAMES</div>
+              <h3>Buy games from your supplier</h3>
+              <p>Balance your budget between safe everyday sellers and hot upcoming genre hits.</p>
+            </div>
+          </article>
+
+          <article class="loop-card reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/04-03-collect-delivery.gif"
+              data-lightbox-title="03 · Collect Your Delivery"
+              data-lightbox-caption="Head to the loading bay to pick up freshly delivered crates of game cases."
+              data-lightbox-alt="Animated gameplay clip of collecting delivered boxes at the loading bay"
+              data-lightbox-width="480"
+              data-lightbox-height="270"
+              aria-label="Expand 03 Collect Delivery gameplay clip"
+            >
+              <img
+                src="../assets/media/04-03-collect-delivery.gif"
+                alt="Animated gameplay clip of collecting delivered boxes at the loading bay"
+                loading="lazy"
+                width="480"
+                height="270"
+              >
+              <span class="media-trigger-hint">GIF</span>
+            </button>
+            <div class="loop-card-body">
+              <div class="loop-step-num">03 / COLLECT DELIVERY</div>
+              <h3>Pick up cases at the loading bay</h3>
+              <p>Bring incoming crates inside and prepare your inventory before opening the doors.</p>
+            </div>
+          </article>
+
+          <article class="loop-card reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/04-04-stock-shelves.gif"
+              data-lightbox-title="04 · Stock Your Shelves"
+              data-lightbox-caption="Organize game cases by genre and set up displays shoppers want to browse."
+              data-lightbox-alt="Animated gameplay clip of stocking game cases onto store shelves"
+              data-lightbox-width="480"
+              data-lightbox-height="270"
+              aria-label="Expand 04 Stock Shelves gameplay clip"
+            >
+              <img
+                src="../assets/media/04-04-stock-shelves.gif"
+                alt="Animated gameplay clip of stocking game cases onto store shelves"
+                loading="lazy"
+                width="480"
+                height="270"
+              >
+              <span class="media-trigger-hint">GIF</span>
+            </button>
+            <div class="loop-card-body">
+              <div class="loop-step-num">04 / STOCK YOUR SHELVES</div>
+              <h3>Sort game cases by genre</h3>
+              <p>Fill racks across 12 distinct genres so customers can quickly find what they came for.</p>
+            </div>
+          </article>
+
+          <article class="loop-card reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/04-05-checkout.gif"
+              data-lightbox-title="05 · Ring Up the Sale"
+              data-lightbox-caption="Scan physical game cases at the counter and count out exact change for customers."
+              data-lightbox-alt="Animated gameplay clip of scanning games and handling checkout"
+              data-lightbox-width="480"
+              data-lightbox-height="270"
+              aria-label="Expand 05 Ring Up the Sale gameplay clip"
+            >
+              <img
+                src="../assets/media/04-05-checkout.gif"
+                alt="Animated gameplay clip of scanning games and handling checkout"
+                loading="lazy"
+                width="480"
+                height="270"
+              >
+              <span class="media-trigger-hint">GIF</span>
+            </button>
+            <div class="loop-card-body">
+              <div class="loop-step-num">05 / RING UP THE SALE</div>
+              <h3>Scan games and make change</h3>
+              <p>Keep the register moving during busy rushes with tactile scanning and cash checkout.</p>
+            </div>
+          </article>
+
+          <article class="loop-card reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/04-06-reinvest.gif"
+              data-lightbox-title="06 · Reinvest Your Earnings"
+              data-lightbox-caption="Unlock new skills, hire staff, expand your store floor, and install arcade cabinets."
+              data-lightbox-alt="Animated gameplay clip of unlocking skills and expanding the shop"
+              data-lightbox-width="480"
+              data-lightbox-height="270"
+              aria-label="Expand 06 Reinvest Earnings gameplay clip"
+            >
+              <img
+                src="../assets/media/04-06-reinvest.gif"
+                alt="Animated gameplay clip of unlocking skills and expanding the shop"
+                loading="lazy"
+                width="480"
+                height="270"
+              >
+              <span class="media-trigger-hint">GIF</span>
+            </button>
+            <div class="loop-card-body">
+              <div class="loop-step-num">06 / REINVEST EARNINGS</div>
+              <h3>Unlock skills, expand &amp; buy arcades</h3>
+              <p>Turn daily profits into staff support, bigger floor plans, and a buzzing arcade corner.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Core Features ─────────────────────────────────────────────── -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--cyan">What Sets It Apart</span>
+            <h2 class="section-title">Run the Shop. Shape the Hangout.</h2>
+          </div>
+        </div>
+
+        <div class="showcase-stack">
+          <article class="showcase-row reveal">
+            <div class="showcase-copy">
+              <span class="badge badge--amber">Forecast the Rush</span>
+              <h3>Stay Ahead of Releases &amp; Seasonal Events</h3>
+              <p>
+                Use genre forecasts and upcoming release calendars to plan your orders. Seasonal moments—like
+                Halloween lifting horror demand—reward shopkeepers who read the hype and stock shelves before
+                the rush hits.
+              </p>
+            </div>
+            <div class="showcase-media">
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-src="../assets/media/08-new-release.jpg"
+                data-lightbox-title="New Releases &amp; Market Timing"
+                data-lightbox-caption="Plan stock ahead of new releases and seasonal demand shifts."
+                data-lightbox-alt="In-game new releases terminal showing upcoming game launches"
+                data-lightbox-width="1600"
+                data-lightbox-height="900"
+                aria-label="Expand New Releases screenshot"
+              >
+                <img
+                  src="../assets/media/08-new-release.jpg"
+                  alt="In-game new releases terminal showing upcoming game launches"
+                  loading="lazy"
+                  width="1600"
+                  height="900"
+                >
+                <span class="media-trigger-hint">Expand</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="showcase-row showcase-row--reverse reveal">
+            <div class="showcase-copy">
+              <span class="badge badge--cyan">600 Authored Parody Titles</span>
+              <h3>12 Genres Packed With Familiar Parodies</h3>
+              <p>
+                Fill your racks with 600 authored parody games across 12 genres—from <em>Dark Bowls</em> (Souls)
+                and <em>Minecart</em> (Survival) to <em>The Snitcher 3</em> (RPG)—giving players and streamers
+                plenty of playful cover art to discover.
+              </p>
+            </div>
+            <div class="showcase-media">
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-src="../assets/media/08-parodies-in-hand.jpg"
+                data-lightbox-title="600 Authored Parody Titles"
+                data-lightbox-caption="Inspect parody covers up close across 12 distinct genres."
+                data-lightbox-alt="Boxed parody video game titles held inside Gaming Lounge"
+                data-lightbox-width="1600"
+                data-lightbox-height="900"
+                aria-label="Expand Parody Titles screenshot"
+              >
+                <img
+                  src="../assets/media/08-parodies-in-hand.jpg"
+                  alt="Boxed parody video game titles held inside Gaming Lounge"
+                  loading="lazy"
+                  width="1600"
+                  height="900"
+                >
+                <span class="media-trigger-hint">Expand</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="showcase-row reveal">
+            <div class="showcase-copy">
+              <span class="badge badge--emerald">Make the Shop Your Own</span>
+              <h3>Custom Finishes &amp; Arcade Hangouts</h3>
+              <p>
+                Pick colors and textures for walls, floors, and individual shelf parts like backs and sides.
+                As your shop grows, carve out space for arcade cabinets and transform a modest storefront into
+                a cozy gamer hangout.
+              </p>
+            </div>
+            <div class="showcase-media">
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-src="../assets/media/06-wall-customization.jpg"
+                data-lightbox-title="Wall &amp; Shelf Customization"
+                data-lightbox-caption="Customize colors and textures across walls, floors, and individual shelf parts."
+                data-lightbox-alt="Customizing wall and shelf materials inside the game shop"
+                data-lightbox-width="1600"
+                data-lightbox-height="890"
+                aria-label="Expand Wall Customization screenshot"
+              >
+                <img
+                  src="../assets/media/06-wall-customization.jpg"
+                  alt="Customizing wall and shelf materials inside the game shop"
+                  loading="lazy"
+                  width="1600"
+                  height="890"
+                >
+                <span class="media-trigger-hint">Expand</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Screenshot Gallery ────────────────────────────────────────── -->
+    <section id="gallery" class="section section--tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--amber">Gallery</span>
+            <h2 class="section-title">Inside the Store &amp; Plaza</h2>
+            <p class="lead">Click any image to open the full-screen viewer.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/05-opening-day.jpg"
+              data-lightbox-title="Opening Day"
+              data-lightbox-caption="Stock your first shelf and open your doors to neighborhood gamers."
+              data-lightbox-alt="Opening day inside the starter game store"
+              data-lightbox-width="1600"
+              data-lightbox-height="900"
+              aria-label="Expand Opening Day screenshot"
+            >
+              <img src="../assets/media/05-opening-day.jpg" alt="Opening day inside the starter game store" loading="lazy" width="1600" height="900">
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption">Opening day with your first stocked shelves</div>
+          </article>
+
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/08-cozy-shop.jpg"
+              data-lightbox-title="Cozy Shop Atmosphere"
+              data-lightbox-caption="Arrange aisles, lighting, and decor to give your store its own personality."
+              data-lightbox-alt="Cozy decorated game store interior"
+              data-lightbox-width="1600"
+              data-lightbox-height="900"
+              aria-label="Expand Cozy Shop screenshot"
+            >
+              <img src="../assets/media/08-cozy-shop.jpg" alt="Cozy decorated game store interior" loading="lazy" width="1600" height="900">
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption">Cozy aisles and warm storefront atmosphere</div>
+          </article>
+
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/10-shareable-arcade.jpg"
+              data-lightbox-title="Arcade Corner"
+              data-lightbox-caption="Build an arcade corner where customers stick around to play."
+              data-lightbox-alt="Arcade machines lined up inside the gamer hangout"
+              data-lightbox-width="1600"
+              data-lightbox-height="900"
+              aria-label="Expand Arcade Corner screenshot"
+            >
+              <img src="../assets/media/10-shareable-arcade.jpg" alt="Arcade machines lined up inside the gamer hangout" loading="lazy" width="1600" height="900">
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption">Custom arcade corner for neighborhood players</div>
+          </article>
+
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/07-arcade-cabinet.jpg"
+              data-lightbox-title="Arcade Cabinet Detail"
+              data-lightbox-caption="Playful stylized art direction built for a cozy game shop."
+              data-lightbox-alt="Close-up of a stylized arcade cabinet"
+              data-lightbox-width="1600"
+              data-lightbox-height="552"
+              aria-label="Expand Arcade Cabinet screenshot"
+            >
+              <img src="../assets/media/07-arcade-cabinet.jpg" alt="Close-up of a stylized arcade cabinet" loading="lazy" width="1600" height="552">
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption">Stylized arcade cabinet</div>
+          </article>
+
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/07-managers-office.jpg"
+              data-lightbox-title="Manager's Office"
+              data-lightbox-caption="Your back-office desk and management station."
+              data-lightbox-alt="View of the store manager's office"
+              data-lightbox-width="1600"
+              data-lightbox-height="552"
+              aria-label="Expand Manager's Office screenshot"
+            >
+              <img src="../assets/media/07-managers-office.jpg" alt="View of the store manager's office" loading="lazy" width="1600" height="552">
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption">Manager’s office</div>
+          </article>
+
+          <article class="gallery-item reveal">
+            <button
+              type="button"
+              class="media-trigger"
+              data-lightbox-src="../assets/media/07-storefront.jpg"
+              data-lightbox-title="Storefront &amp; Plaza"
+              data-lightbox-caption="Exterior storefront opening onto the neighborhood plaza."
+              data-lightbox-alt="Exterior storefront and plaza view"
+              data-lightbox-width="1600"
+              data-lightbox-height="614"
+              aria-label="Expand Storefront and Plaza screenshot"
+            >
+              <img src="../assets/media/07-storefront.jpg" alt="Exterior storefront and plaza view" loading="lazy" width="1600" height="614">
+              <span class="media-trigger-hint">Expand</span>
+            </button>
+            <div class="gallery-caption">Storefront and plaza</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Roadmap ───────────────────────────────────────────────────── -->
+    <section id="roadmap" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="badge badge--cyan">Development Status</span>
+            <h2 class="section-title">From Private Playtest to Release</h2>
+            <p class="lead">
+              Demo systems are in place as we polish the experience and prepare a public Windows PC demo.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal">
+            <span class="badge badge--emerald">Completed</span>
+            <h3>Private Playtest</h3>
+            <p>Shared a playable build with gamer friends and folded their feedback into the demo plan.</p>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <span class="badge badge--amber">In Progress</span>
+            <h3>Demo Polish &amp; Balance</h3>
+            <p>Tuning game, shelf, and skill pacing, refining parody covers, and adding customization textures.</p>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <span class="badge badge--cyan">Next</span>
+            <h3>Public PC Demo</h3>
+            <p>Final internal onboarding and save/load verification before opening the Windows demo to players.</p>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <span class="badge badge--violet">Coming Soon</span>
+            <h3>Steam &amp; itch.io Release</h3>
+            <p>Addressing demo feedback and shipping the full Windows PC launch on Steam and itch.io.</p>
+          </article>
+        </div>
+
+        <div class="shared-credit reveal">
+          <span>Want early updates when the public demo drops? Join us on Discord or email the studio.</span>
+          <div class="contact-actions">
+            <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer" class="btn btn--cyan btn--sm">
+              Join Discord ↗
+            </a>
+            <a href="mailto:info@2devsstudio.com" class="btn btn--sm">info@2devsstudio.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="../index.html" class="brand-link">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true">
+          <path d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z" fill="#10141f" stroke="#263149" stroke-width="2"/>
+          <path d="M16.5 23.5C16.5 20.4 19 18.2 22.8 18.2H29.4C31.7 18.2 33.4 19.7 33.4 22C33.4 24.1 32 25.7 29.8 27.1L22.6 31.8C21.2 32.7 20.6 33.7 20.6 35.1H32.2V39.8H16.2V35.2C16.2 32.1 17.6 29.9 20.6 28L27.1 23.8C28.1 23.2 28.5 22.7 28.5 22.1C28.5 21.5 28 21.1 27.2 21.1H21.8C20.8 21.1 20.2 21.7 20.2 22.8V24.2H16.5V23.5Z" fill="#fbbf24"/>
+          <path d="M35.5 18.2H42.2C47.7 18.2 51 22.3 51 29C51 35.7 47.7 39.8 42.2 39.8H35.5V18.2ZM40.3 22.7V35.3H42.1C44.9 35.3 46.2 32.9 46.2 29C46.2 25.1 44.9 22.7 42.1 22.7H40.3Z" fill="#38bdf8"/>
+          <rect x="17" y="43.5" width="14" height="3.2" rx="1.6" fill="#f59e0b"/>
+          <rect x="34" y="43.5" width="13" height="3.2" rx="1.6" fill="#38bdf8"/>
+        </svg>
+        <span class="brand-wordmark">2Devs<span>Studio</span></span>
+      </a>
+
+      <div class="footer-links">
+        <a href="../index.html">Studio Home</a>
+        <a href="../index.html#team">Team</a>
+        <a href="mailto:info@2devsstudio.com">info@2devsstudio.com</a>
+        <a href="https://discord.gg/jnNcgP357" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      </div>
+
+      <div class="footer-note">From Gamer to Gamers · © 2DevsStudio</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal Dialog -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title" class="lightbox-title">Screenshot</h2>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Previous image">← Prev</button>
+        <button type="button" id="lightbox-next" class="lightbox-btn" aria-label="Next image">Next →</button>
+        <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Close dialog">Close ✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-footer">
+      <span id="lightbox-caption"></span>
+      <span id="lightbox-counter" class="lightbox-counter"></span>
+    </div>
+  </dialog>
+
+  <script src="../js/app.js" defer></script>
+</body>
+</html>
