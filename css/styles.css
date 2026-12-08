@@ -873,15 +873,130 @@ section[tabindex="-1"]:focus {
   font-size: 0.95rem;
 }
 
+/* ── Services & Process ──────────────────────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card {
+  padding: clamp(1.35rem, 2.2vw, 1.85rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.service-card h3 {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.service-card p {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.process-strip {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.process-step {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(8, 10, 15, 0.55);
+}
+
+.process-step strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--amber-bright);
+}
+
+.process-step span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+/* ── Selected Work ───────────────────────────────────────────────── */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.work-card {
+  padding: clamp(1.35rem, 2.2vw, 1.85rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.work-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.work-card h3 {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.work-meta {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--amber-bright);
+}
+
+.work-card p {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.work-foot {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
 /* ── Contact & Community ─────────────────────────────────────────── */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .contact-card {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.5rem, 2.6vw, 2rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -889,6 +1004,13 @@ section[tabindex="-1"]:focus {
   flex-direction: column;
   justify-content: space-between;
   gap: 1.35rem;
+}
+
+.contact-card--client {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.14), transparent 55%),
+    var(--surface);
+  border-color: rgba(129, 140, 248, 0.28);
 }
 
 .contact-card--discord {
@@ -1125,10 +1247,16 @@ dialog.lightbox::backdrop {
   .games-grid,
   .featured-game,
   .teaser-strip,
+  .services-grid,
+  .work-grid,
   .showcase-row,
   .team-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .process-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .showcase-row--reverse .showcase-copy {
@@ -1150,7 +1278,8 @@ dialog.lightbox::backdrop {
 }
 
 @media (max-width: 640px) {
-  .hero-meta {
+  .hero-meta,
+  .process-strip {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
@@ -1193,6 +1322,9 @@ dialog.lightbox::backdrop {
 
   .card,
   .loop-card,
+  .service-card,
+  .process-step,
+  .work-card,
   .showcase-row,
   .gallery-item,
   .roadmap-card,
