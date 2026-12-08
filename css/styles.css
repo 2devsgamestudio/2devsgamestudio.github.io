@@ -87,6 +87,10 @@ button {
   outline-offset: 3px;
 }
 
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .skip-link {
   position: absolute;
   left: 16px;
@@ -767,28 +771,44 @@ button {
   flex-direction: column;
   justify-content: space-between;
   gap: 1.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.team-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .team-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.15rem;
+}
+
+.team-avatar-wrap {
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .team-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.1rem;
-  border: 1px solid var(--border-strong);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.16));
-  color: var(--text);
-  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(100%) brightness(0.88) contrast(1.08);
+  display: block;
+}
+
+.team-avatar--zoom {
+  transform: scale(1.22);
+  transform-origin: center 22%;
 }
 
 .team-card h3 {
@@ -814,6 +834,11 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
+}
+
+.team-card .social-row {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .social-chip {
